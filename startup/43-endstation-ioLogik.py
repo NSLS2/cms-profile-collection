@@ -311,9 +311,9 @@ class MassFlowControl(Device):
 
         self.setDevice(device=device)
 
-        if rate < self.deviceRange(verbosity=0) * 0.02:
-            print("The rate is too low. (<2pct of the range)")
-            return
+        # if rate < self.deviceRange(verbosity=0) * 0.02:
+        #     print("The rate is too low. (<2pct of the range)")
+        #     return
 
         caput(self.FlowRate_SP, rate)
         if verbosity >= 3:

@@ -274,7 +274,7 @@ class SampleGISAXS_Generic(Sample_Generic):
     #         beam.off()
 
 
-    def align(self, step=0, reflection_angle=0.15, verbosity=3):
+    def align(self, step=0, reflection_angle=0.12, verbosity=3):
         '''Align the sample with respect to the beam. GISAXS alignment involves
         vertical translation to the beam center, and rocking theta to get the
         sample plane parralel to the beam. Finally, the angle is re-optimized

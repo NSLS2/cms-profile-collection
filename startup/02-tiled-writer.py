@@ -72,7 +72,9 @@ tw = BufferingWrapper(tw)
 
 # Subscribe the TiledWriter
 RE.md["tiled_access_tags"] = (RE.md["data_session"],)
-RE.subscribe(tw)
+# Mute Tiled Writer temporarily because tiled was down for maintenance
+# RE.subscribe(tw)
+
 
 
 def flush_tiled(timeout=30):

@@ -643,19 +643,30 @@ class SampleExchangeRobot(Stage):
         x, y = self._position_stg_exchange  # smx, smy
         # mov([smx, smy], [x,y])
         smx.move(x)
+        while smx.moving:
+            time.sleep(0.5)
         smy.move(y)
+        while smy.moving:
+            time.sleep(0.5)
         sth.move(0)
+        while sth.moving:
+            time.sleep(0.5)
+        time.sleep(3)
 
         x, y, z, phi = self._position_sample_gripped
 
         # Pre-align the arm in (y,z)
         self.phiabs(phi, verbosity=verbosity)
         self.zabs(z, verbosity=verbosity)
+        time.sleep(5)
+        self.zabs(z, verbosity=verbosity) # Temporary, repeat to ensure correct positioning
         self.yabs(y - self._delta_y_slot, verbosity=verbosity)
 
         self._region = "stage"
         # Move arm so that it is slotted over the sample
         self.xabs(x, verbosity=verbosity)
+        time.sleep(5)
+        self.xabs(x, verbosity=verbosity) # Temporary, repeat to ensure correct positioning
         # self.rabs(r, verbosity=verbosity)
 
         # Grip sample
@@ -1897,6 +1908,11 @@ class Queue(CoordinateSystem):
                 # post_to_slack(text='holder <<<{}>>> is onStage for measurements'.format(que._current.name), slack=slack)
                 # self.pickupHolder(holder, force=True, gotoSafe=gotoSafe)
                 holder.doSamples()
+
+                caput('XF:11BMB-ES{SM:1-Ax:X}Start:Home-Cmd', 1)
+                time.sleep(5)
+                caput('XF:11BMB-ES{SM:1-Ax:Z}Start:Home-Cmd', 1)
+                time.sleep(5)
 
     # This setting is for individual holder. Each sample could set its own setting when adding into holder
     def exposure_setting(
